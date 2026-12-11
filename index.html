@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Global Climate Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="space-glow"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Global Climate Atlas home">
+      <span class="brand-mark">GCA</span>
+      <span class="brand-copy"><strong>GLOBAL CLIMATE ATLAS</strong><small>EARTH SYSTEMS EXPLORER</small></span>
+    </a>
+    <nav class="topnav"><a href="#explorer" data-i18n="navExplore">탐색</a><a href="#method" data-i18n="navMethod">연구 방법</a><a href="#about" data-i18n="navAbout">프로젝트 소개</a></nav>
+    <div class="top-actions">
+      <span class="live-dot"></span><span class="status-text" data-i18n="prototype">프로토타입</span>
+      <button id="langToggle" class="lang-btn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">NASA 기후 데이터 기반 탐구 프로젝트</span></div>
+      <h1><span data-i18n="heroLine1">지구의 기후는</span><br><em data-i18n="heroLine2">어떻게 변화하고 있을까?</em></h1>
+      <p class="hero-lead" data-i18n="heroDesc">시간의 흐름에 따른 세계 기후대의 분포를 탐색하고, 기온과 강수량 데이터로 지구 시스템의 변화를 살펴봅니다.</p>
+      <div class="hero-meta"><span>GLOBAL VIEW</span><span class="meta-sep"></span><span>1981 — 2025</span><span class="meta-sep"></span><span>KÖPPEN–GEIGER CLASSIFICATION</span></div>
+    </section>
+
+    <section id="explorer" class="explorer-section">
+      <div class="section-heading">
+        <div><div class="section-kicker" data-i18n="sectionKicker">INTERACTIVE EXPLORER</div><h2 data-i18n="explorerTitle">세계 기후 탐색기</h2></div>
+        <div class="view-switch" role="group" aria-label="Map view">
+          <button class="view-btn active" data-view="globe" type="button"><span>◎</span><span data-i18n="globe">3D 지구본</span></button>
+          <button class="view-btn" data-view="map" type="button"><span>▦</span><span data-i18n="flatMap">2D 세계지도</span></button>
+        </div>
+      </div>
+
+      <div class="dashboard">
+        <aside class="control-panel">
+          <div class="panel-label" data-i18n="timeControl">시간 설정</div>
+          <div class="year-display"><span id="periodLabel">1981–1990</span><span class="year-tag" data-i18n="decadeAverage">10년 평균</span></div>
+          <input id="periodSlider" type="range" min="0" max="4" step="1" value="0" aria-label="Select period">
+          <div class="range-labels"><span>1980s</span><span>2020s</span></div>
+          <div class="panel-divider"></div>
+          <div class="panel-label" data-i18n="mapLayer">지도 레이어</div>
+          <div class="layer-note" data-i18n="layerNote">실제 분석 결과를 연결할 자리입니다.</div>
+          <div class="legend">
+            <div><i class="swatch tropical"></i><span> A · <b data-i18n="tropical">열대</b></span></div>
+            <div><i class="swatch arid"></i><span> B · <b data-i18n="arid">건조</b></span></div>
+            <div><i class="swatch temperate"></i><span> C · <b data-i18n="temperate">온대</b></span></div>
+            <div><i class="swatch continental"></i><span> D · <b data-i18n="continental">냉대</b></span></div>
+            <div><i class="swatch polar"></i><span> E · <b data-i18n="polar">한대</b></span></div>
+          </div>
+          <div class="panel-divider"></div>
+          <div class="panel-label" data-i18n="selectedLocation">선택 지역</div>
+          <div id="locationInfo" class="location-info">
+            <strong data-i18n="selectPrompt">지도에서 위치를 선택하세요</strong>
+            <p data-i18n="selectHint">선택한 위치의 시대별 기후 정보를 표시합니다.</p>
+          </div>
+          <div class="demo-warning" data-i18n="demoWarning">현재 지도는 화면·기능 확인용 예시입니다. NASA 분석 데이터가 연결된 결과가 아닙니다.</div>
+        </aside>
+
+        <div class="map-card">
+          <div class="map-topline"><span><i class="live-dot"></i><span data-i18n="globalClimate">전 지구 기후 분포</span></span><span class="mono" id="viewLabel">3D / GLOBE</span></div>
+          <div id="globeView" class="map-view active"><div id="globeViz"></div><div class="map-hint" data-i18n="globeHint">드래그하여 회전 · 스크롤하여 확대</div></div>
+          <div id="flatView" class="map-view"><div id="leafletMap"></div></div>
+          <div class="map-footer"><span data-i18n="sourcePlaceholder">DATA SOURCE: 연결 예정 — NASA MERRA-2 / POWER</span><span>WGS84</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="method-section">
+      <div class="section-kicker">RESEARCH WORKFLOW</div>
+      <h2 data-i18n="methodTitle">데이터에서 기후 지도로</h2>
+      <div class="workflow">
+        <article><span class="step-no">01</span><h3 data-i18n="step1Title">데이터 수집</h3><p data-i18n="step1Desc">NASA의 월별 기온·강수량 자료를 수집합니다.</p></article>
+        <article><span class="step-no">02</span><h3 data-i18n="step2Title">기후 분류</h3><p data-i18n="step2Desc">동일한 쾨펜–가이거 기준을 각 기간에 적용합니다.</p></article>
+        <article><span class="step-no">03</span><h3 data-i18n="step3Title">공간 시각화</h3><p data-i18n="step3Desc">격자 데이터를 지도 레이어로 변환합니다.</p></article>
+        <article><span class="step-no">04</span><h3 data-i18n="step4Title">변화 비교</h3><p data-i18n="step4Desc">시대별 기후대 이동과 면적 변화를 분석합니다.</p></article>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <div><div class="section-kicker">ABOUT THIS PROJECT</div><h2 data-i18n="aboutTitle">지구 시스템을 데이터로 읽다</h2></div>
+      <p data-i18n="aboutDesc">이 프로젝트는 통합사회 심화탐구를 위해 제작하는 교육용 시각화 프로토타입입니다. 실제 분석 결과를 공개할 때는 자료 출처, 기간, 공간 해상도, 분류 기준과 한계를 함께 기록합니다.</p>
+    </section>
+  </main>
+  <footer><span>GLOBAL CLIMATE ATLAS</span><span>EDUCATIONAL RESEARCH PROJECT · NOT AN OFFICIAL NASA PRODUCT</span></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
